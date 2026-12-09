@@ -55,7 +55,9 @@ done
 
 # Fix permission root => runner after installing powershell for arm64 arch
 if [[ $arch == "arm64" ]]; then
+    echo "DEBUG: ~/.dotnet before chown"; ls -ld ~/.dotnet || true; ls -la ~/.dotnet || true
     sudo chown -R $USER ~/.local ~/.cache ~/.config ~/.dotnet
+    echo "DEBUG: ~/.dotnet after chown"; ls -ld ~/.dotnet || true; ls -la ~/.dotnet || true
 fi
 
 # A dummy call to initialize .IdentityService directory
