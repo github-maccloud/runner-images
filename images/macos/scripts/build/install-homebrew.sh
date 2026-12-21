@@ -51,7 +51,8 @@ if ! is_Arm64; then
     BREW_PREFIX=$(brew --prefix)
     rm -rf "$BREW_PREFIX/Cellar/ca-certificates" "$BREW_PREFIX/opt/ca-certificates"
 
-    brew_smart_install ca-certificates
+    # Using brew install to download latest formula for ca-certificates
+    brew install ca-certificates
 
     # For the Intel images curl dependency openssl@3 stopped to work, using pinned commit
     COMMIT=ac0bc95fef0e5aed25b3662f6271020410cfbc3d
