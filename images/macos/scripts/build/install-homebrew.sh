@@ -47,6 +47,10 @@ brew_smart_install jq
 
 echo "Installing curl..."
 if ! is_Arm64; then
+    # Remove outdated ca-certificates from Homebrew snapshot
+    BREW_PREFIX=$(brew --prefix)
+    rm -rf "$BREW_PREFIX/Cellar/ca-certificates" "$BREW_PREFIX/opt/ca-certificates"
+
     brew_smart_install ca-certificates
 
     # For the Intel images curl dependency openssl@3 stopped to work, using pinned commit
