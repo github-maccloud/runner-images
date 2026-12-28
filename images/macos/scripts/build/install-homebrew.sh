@@ -57,23 +57,11 @@ if ! is_Arm64; then
     CERT_PATH="$(brew --prefix ca-certificates)/share/ca-certificates/cacert.pem"
     INSTALLED_VER=$(brew list --versions ca-certificates || echo "not installed")
 
-    echo "Installed version: $INSTALLED_VER"
-    echo "Bundle: $CERT_PATH"
-
-    if grep -qiE "eMudhra|emSign" "$CERT_PATH"; then
-        echo "❌ VULNERABLE: Outdated eMudhra/emSign root certificate found."
-        exit 1
-    else
-        echo "✅ CLEAN: eMudhra/emSign root certificate removed."
-    fi
-
     # For the Intel images curl dependency openssl@3 stopped to work, using pinned commit
     COMMIT=ac0bc95fef0e5aed25b3662f6271020410cfbc3d
     FILE_NAME="o/openssl@3.rb"
     FORMULA_NAME="openssl@3"
-    brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT"
-
-    throw "[DEBUG] Terminating for quick test"
+    brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT" 1
 fi
 brew_smart_install curl
 
