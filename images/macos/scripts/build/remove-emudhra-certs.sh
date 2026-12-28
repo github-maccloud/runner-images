@@ -6,16 +6,6 @@
 
 source ~/utils/utils.sh
 
-echo "[DEBUG] Installed version: $INSTALLED_VER"
-echo "[DEBUG] Bundle: $CERT_PATH"
-
-if grep -qiE "eMudhra|emSign" "$CERT_PATH"; then
-    echo "[DEBUG] ❌ VULNERABLE: Outdated eMudhra/emSign root certificate found."
-    exit 1
-else
-    echo "[DEBUG] ✅ CLEAN: eMudhra/emSign root certificate removed."
-fi
-
 # Remediation guidance: https://support.apple.com/en-us/149555
 bundle=${1:-/etc/ssl/cert.pem}
 temporary=$(mktemp)
@@ -58,16 +48,4 @@ if ! cmp -s "$bundle" "$temporary"; then
   sudo -n install -m 0644 -o root -g wheel "$temporary" "$bundle"
 fi
 
-echo "[DEBUG] Installed version: $INSTALLED_VER"
-echo "[DEBUG] Bundle: $CERT_PATH"
-
-if grep -qiE "eMudhra|emSign" "$CERT_PATH"; then
-    echo "[DEBUG] ❌ VULNERABLE: Outdated eMudhra/emSign root certificate found."
-    exit 1
-else
-    echo "[DEBUG] ✅ CLEAN: eMudhra/emSign root certificate removed."
-fi
-
 CERTIFICATE_BUNDLE_PATH="$bundle" invoke_tests "Certificates"
-
-throw "[DEBUG] Terminating for quick test"
