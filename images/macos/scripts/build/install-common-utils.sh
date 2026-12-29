@@ -48,7 +48,7 @@ for package in $common_packages; do
                 COMMIT=f80d41dc9db047924348b69d03f398e9e8b19598
                 FILE_NAME="g/gnu-tar.rb"
                 FORMULA_NAME="gnu-tar"
-                brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT"
+                brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT" 1
             else
                 brew_smart_install "$package"
             fi
@@ -59,7 +59,7 @@ for package in $common_packages; do
                 COMMIT=cb845e90e905cb254daaf82a721ac972c3307b03
                 FILE_NAME="s/swiftformat.rb"
                 FORMULA_NAME="swiftformat"
-                brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT"
+                brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT" 1
             else
                 brew_smart_install "$package"
             fi
@@ -72,7 +72,7 @@ for package in $common_packages; do
                 COMMIT=e13b9985baafcb86cd1836112dc05a6195906f09
                 FILE_NAME="g/gnupg.rb"
                 FORMULA_NAME="gnupg"
-                brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT"
+                brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT" 1
             else
                 brew_smart_install "$package"
             fi
@@ -80,7 +80,12 @@ for package in $common_packages; do
 
         # Default behaviour for all other packages
         *)
-            brew_smart_install "$package"
+            if ! is_Arm64; then
+                # Skipping packages update for Intel architecture
+                brew_smart_install "$package" 1
+            else
+                brew_smart_install "$package"
+            fi
             ;;
     esac
 done
